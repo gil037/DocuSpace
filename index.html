@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#10172a" />
+  <meta name="description" content="DocuSpace — ruang kerja dokumen pribadi untuk menyimpan, mengatur, dan memproses file." />
+  <title>DocuSpace — Your Documents. Your Space.</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <main id="login-screen" class="login-screen">
+    <section class="login-brand-panel">
+      <div class="brand brand-light">
+        <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 5.5h14l9 9v28H13a5 5 0 0 1-5-5v-27a5 5 0 0 1 5-5Z"/><path d="M27 5.5v10h9M16 25h15M16 32h15"/><path d="M5 15v25a5 5 0 0 0 5 5h21"/></svg></span>
+        <span>DocuSpace</span>
+      </div>
+      <div class="login-copy">
+        <span class="eyebrow">YOUR DIGITAL WORKSPACE</span>
+        <h1>All your documents.<br><em>One calm space.</em></h1>
+        <p>Simpan, atur, dan proses dokumen dalam satu ruang kerja yang aman dan mudah digunakan.</p>
+      </div>
+      <div class="login-feature-row">
+        <span><i class="dot dot-violet"></i> Private cloud storage</span>
+        <span><i class="dot dot-cyan"></i> Smart PDF tools</span>
+        <span><i class="dot dot-green"></i> Local + Drive sync</span>
+      </div>
+      <div class="login-orbit orbit-one"></div><div class="login-orbit orbit-two"></div>
+    </section>
+    <section class="login-form-panel">
+      <div class="login-form-wrap">
+        <div class="mobile-brand brand"><span class="brand-mark"><svg viewBox="0 0 48 48"><path d="M13 5.5h14l9 9v28H13a5 5 0 0 1-5-5v-27a5 5 0 0 1 5-5Z"/><path d="M27 5.5v10h9M16 25h15M16 32h15"/><path d="M5 15v25a5 5 0 0 0 5 5h21"/></svg></span><span>DocuSpace</span></div>
+        <span class="eyebrow muted">WELCOME TO DOCUSPACE</span>
+        <h2>Masuk ke ruang dokumenmu</h2>
+        <p class="subtle">Gunakan akun Google untuk membuat workspace pribadi.</p>
+        <div id="google-signin-button" class="google-signin-slot"></div>
+        <div id="login-config-warning" class="notice notice-warning hidden"></div>
+        <div class="login-divider"><span>AMAN & TERPISAH</span></div>
+        <div class="trust-note"><span class="trust-icon">⌁</span><p>File disimpan di browser dan Google Drive milik akunmu. DocuSpace tidak meminta password Google.</p></div>
+        <p class="terms-note">Dengan melanjutkan, kamu menyetujui <a href="#privacy" id="privacy-link">Kebijakan Privasi</a> dan Ketentuan Layanan DocuSpace.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand brand-sidebar" href="#dashboard" aria-label="DocuSpace home">
+          <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 5.5h14l9 9v28H13a5 5 0 0 1-5-5v-27a5 5 0 0 1 5-5Z"/><path d="M27 5.5v10h9M16 25h15M16 32h15"/><path d="M5 15v25a5 5 0 0 0 5 5h21"/></svg></span><span>DocuSpace</span>
+        </a>
+        <button id="sidebar-close" class="icon-button sidebar-close" aria-label="Tutup menu">×</button>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-item" data-view="files"><span class="nav-icon">▤</span>My files <span id="nav-file-count" class="nav-count">0</span></button>
+        <button class="nav-item" data-view="pdf"><span class="nav-icon">▧</span>PDF workspace</button>
+        <button class="nav-item" data-view="activity"><span class="nav-icon">◷</span>Activity</button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="workspace-label">PREFERENCES</div>
+      <nav class="main-nav">
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+        <button class="nav-item" id="help-button"><span class="nav-icon">?</span>Help & support</button>
+      </nav>
+      <div id="admin-nav-block" class="admin-nav-block hidden">
+        <div class="sidebar-divider"></div>
+        <div class="workspace-label">ADMINISTRATION</div>
+        <nav class="main-nav"><button class="nav-item" data-view="admin"><span class="nav-icon">◈</span>Admin console</button></nav>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="storage-card">
+          <div class="storage-card-head"><span>Local storage</span><span id="local-storage-label">Browser</span></div>
+          <div class="storage-track"><span id="local-storage-progress"></span></div>
+          <p id="local-storage-caption">Files are saved on this device</p>
+        </div>
+        <div class="user-mini">
+          <img id="user-avatar" src="assets/avatar.svg" alt="" />
+          <div class="user-mini-copy"><strong id="user-name">User</strong><span id="user-email">user@example.com</span></div>
+          <button id="user-menu-button" class="icon-button" title="Account">•••</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left"><button id="mobile-menu" class="icon-button mobile-menu" aria-label="Buka menu">☰</button><div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumb-current">Dashboard</strong></div></div>
+        <div class="topbar-actions"><div class="drive-status" id="drive-status"><span class="status-dot"></span><span>Drive belum terhubung</span><button id="top-connect-drive" class="text-button">Hubungkan</button></div><button class="avatar-button" id="top-avatar-button"><img id="top-avatar" src="assets/avatar.svg" alt="Profil" /></button></div>
+      </header>
+
+      <main class="content-area">
+        <section id="view-dashboard" class="view-section">
+          <div class="page-heading dashboard-heading"><div><span class="eyebrow muted">OVERVIEW</span><h1>Selamat datang, <span id="welcome-name">there</span> <span class="wave">✦</span></h1><p>Ini ringkasan ruang dokumenmu hari ini.</p></div><button class="button button-primary" id="dashboard-upload"><span>＋</span> Upload files</button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total files</span><span class="stat-icon violet">▤</span></div><strong id="stat-files">0</strong><small>File di workspace ini</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Folders</span><span class="stat-icon blue">▣</span></div><strong id="stat-folders">0</strong><small>Folder lokal</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Local storage</span><span class="stat-icon green">◫</span></div><strong id="stat-storage">0 B</strong><small>Disimpan di perangkat ini</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Drive sync</span><span class="stat-icon amber">☁</span></div><strong id="stat-synced">0</strong><small>File tersinkron ke Google Drive</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <section class="panel recent-panel"><div class="panel-heading"><div><h3>Recent files</h3><p>Dokumen yang terakhir kamu tambahkan</p></div><button class="text-button" data-go="files">View all <span>→</span></button></div><div id="recent-files" class="file-list compact-list"></div><div id="recent-empty" class="empty-state compact-empty"><div class="empty-icon">▤</div><strong>Belum ada dokumen</strong><p>Upload file pertamamu untuk mulai mengisi workspace.</p></div></section>
+            <section class="panel quick-panel"><div class="panel-heading"><div><h3>Quick actions</h3><p>Mulai pekerjaan dengan cepat</p></div></div><div class="quick-action-list"><button class="quick-action" id="quick-upload"><span class="quick-icon quick-purple">↑</span><span><strong>Upload files</strong><small>Simpan file ke workspace</small></span><b>→</b></button><button class="quick-action" data-go="pdf"><span class="quick-icon quick-red">PDF</span><span><strong>Merge PDF</strong><small>Gabungkan beberapa PDF</small></span><b>→</b></button><button class="quick-action" data-go="pdf"><span class="quick-icon quick-blue">↗</span><span><strong>Organize PDF</strong><small>Atur ulang halaman PDF</small></span><b>→</b></button><button class="quick-action" id="quick-new-folder"><span class="quick-icon quick-yellow">＋</span><span><strong>New folder</strong><small>Kelompokkan dokumenmu</small></span><b>→</b></button></div></section>
+          </div>
+          <section class="promo-strip"><div class="promo-symbol">✳</div><div><strong>Your files, in good order.</strong><p>Gunakan PDF Workspace untuk menggabungkan, memisahkan, dan mengatur halaman dokumen.</p></div><button class="button button-light" data-go="pdf">Explore PDF tools <span>→</span></button></section>
+        </section>
+
+        <section id="view-files" class="view-section hidden">
+          <div class="page-heading"><div><span class="eyebrow muted">YOUR LIBRARY</span><h1>My files</h1><p>Semua dokumen dalam workspace DocuSpace-mu.</p></div><button class="button button-primary" id="files-upload">＋ Upload files</button></div>
+          <section class="panel files-panel"><div class="files-toolbar"><div class="search-box"><span>⌕</span><input id="file-search" type="search" placeholder="Cari nama dokumen..." /></div><div class="toolbar-actions"><select id="file-type-filter" aria-label="Filter tipe file"><option value="all">All file types</option><option value="pdf">PDF</option><option value="image">Images</option><option value="office">Office</option><option value="media">Audio & video</option><option value="other">Others</option></select><select id="file-sort" aria-label="Urutkan file"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option><option value="size">Largest first</option></select><button class="button button-secondary button-small" id="new-folder">＋ New folder</button></div></div><div id="folder-section" class="folder-section hidden"><div class="folder-section-head"><span>Folders</span><small id="folder-count"></small></div><div id="folders-list" class="folder-grid"></div></div><div class="file-table-head"><span>Name</span><span>Size</span><span>Last modified</span><span>Storage</span><span></span></div><div id="all-files" class="file-list"></div><div id="files-empty" class="empty-state"><div class="empty-icon">▤</div><strong>Workspace masih kosong</strong><p>Upload dokumen atau buat folder untuk memulai.</p><button class="button button-primary" id="empty-upload">Upload your first file</button></div></section>
+        </section>
+
+        <section id="view-pdf" class="view-section hidden">
+          <div class="page-heading"><div><span class="eyebrow muted">DOCUMENT TOOLS</span><h1>PDF workspace</h1><p>Atur halaman dan gabungkan dokumen PDF dengan mudah.</p></div></div>
+          <div class="pdf-tools-grid">
+            <button class="tool-card" data-pdf-tool="merge"><span class="tool-art art-merge"><i></i><i></i><i></i></span><span class="tool-card-copy"><strong>Merge PDF</strong><small>Gabungkan beberapa PDF menjadi satu file.</small></span><span class="tool-arrow">↗</span></button>
+            <button class="tool-card" data-pdf-tool="split"><span class="tool-art art-split"><i></i><i></i><i></i></span><span class="tool-card-copy"><strong>Split PDF</strong><small>Pisahkan halaman atau rentang halaman.</small></span><span class="tool-arrow">↗</span></button>
+            <button class="tool-card" data-pdf-tool="organize"><span class="tool-art art-organize"><i></i><i></i><i></i></span><span class="tool-card-copy"><strong>Organize PDF</strong><small>Ubah urutan, rotasi, dan hapus halaman.</small></span><span class="tool-arrow">↗</span></button>
+            <button class="tool-card" data-pdf-tool="images"><span class="tool-art art-image"><i></i><i></i></span><span class="tool-card-copy"><strong>Images to PDF</strong><small>Jadikan beberapa gambar menjadi PDF.</small></span><span class="tool-arrow">↗</span></button>
+          </div>
+          <section class="panel pdf-note"><div class="note-icon">✦</div><div><strong>File tetap milikmu</strong><p>Proses PDF dilakukan di browser. Hasilnya disimpan ke penyimpanan lokal dan Google Drive jika Drive sudah terhubung.</p></div></section>
+          <section class="panel pdf-file-panel"><div class="panel-heading"><div><h3>PDF files in your workspace</h3><p>Pilih dokumen untuk mulai memproses.</p></div><button class="text-button" data-go="files">Browse all files →</button></div><div id="pdf-file-list" class="file-list"></div><div id="pdf-empty" class="empty-state compact-empty"><div class="empty-icon">▧</div><strong>Belum ada file PDF</strong><p>Upload dokumen PDF untuk menggunakannya di sini.</p></div></section>
+        </section>
+
+        <section id="view-activity" class="view-section hidden">
+          <div class="page-heading"><div><span class="eyebrow muted">WORKSPACE HISTORY</span><h1>Activity</h1><p>Aktivitas yang tercatat pada sesi dan perangkat ini.</p></div></div>
+          <section class="panel"><div class="panel-heading"><div><h3>Recent activity</h3><p>Log lokal browser ini.</p></div></div><div id="activity-list" class="activity-list"></div><div id="activity-empty" class="empty-state compact-empty"><div class="empty-icon">◷</div><strong>Belum ada aktivitas</strong><p>Aktivitas upload dan pengolahan dokumen akan muncul di sini.</p></div></section>
+        </section>
+
+        <section id="view-settings" class="view-section hidden">
+          <div class="page-heading"><div><span class="eyebrow muted">PREFERENCES</span><h1>Settings</h1><p>Kelola akun dan preferensi penyimpanan.</p></div></div>
+          <div class="settings-grid"><section class="panel settings-panel"><div class="panel-heading"><div><h3>Google account</h3><p>Akun yang digunakan untuk masuk ke DocuSpace.</p></div></div><div class="account-detail"><img id="settings-avatar" src="assets/avatar.svg" alt=""/><div><strong id="settings-name">User</strong><span id="settings-email">user@example.com</span></div></div><div class="settings-row"><div><strong>Google Drive</strong><p id="settings-drive-description">Belum terhubung. File hanya tersimpan di browser.</p></div><button class="button button-secondary button-small" id="settings-connect-drive">Connect Drive</button></div><div class="settings-row"><div><strong>Local-first storage</strong><p>Salinan file disimpan di IndexedDB browser ini.</p></div><span class="pill pill-green">Enabled</span></div><div class="settings-row"><div><strong>Sign out</strong><p>Keluar dari workspace pada perangkat ini.</p></div><button class="button button-danger button-small" id="sign-out">Sign out</button></div></section><section class="panel settings-panel"><div class="panel-heading"><div><h3>Privacy & location</h3><p>Kontrol data yang dibagikan dengan administrator.</p></div></div><div class="privacy-card"><span class="privacy-icon">⌖</span><div><strong>Share my location</strong><p>Lokasi hanya dibagikan saat kamu mengaktifkan fitur ini. Browser akan meminta izin lokasi. Admin dapat melihat titik lokasi terbaru selama fitur aktif.</p></div></div><label class="toggle-row"><span><strong>Location sharing</strong><small id="location-status">Nonaktif</small></span><input type="checkbox" id="location-toggle"/><i class="toggle-ui"></i></label><p class="fine-print">Berbagi lokasi bersifat opsional. Mematikan toggle akan menghentikan pembaruan lokasi. Website tidak dapat melacak lokasi saat browser ditutup.</p><div class="settings-row backup-access-row"><div><strong>Administrator backup access</strong><p>Izinkan email administrator melihat dan mengunduh file di folder DocuSpace Google Drive-mu.</p></div><label class="toggle-row compact-toggle"><input type="checkbox" id="backup-toggle"/><i class="toggle-ui"></i></label></div><p class="fine-print">Akses ini opsional. Saat diaktifkan, folder DocuSpace dibagikan sebagai Viewer kepada email admin yang dikonfigurasi.</p></section></div>
+        </section>
+
+        <section id="view-admin" class="view-section hidden">
+          <div class="page-heading"><div><span class="eyebrow muted">RESTRICTED AREA</span><h1>Admin console</h1><p>Monitoring berbasis Google Sheets untuk akun administrator.</p></div><button class="button button-secondary" id="admin-refresh">↻ Refresh data</button></div>
+          <div id="admin-warning" class="notice notice-warning">Admin console hanya dapat diakses oleh email yang diizinkan pada konfigurasi aplikasi.</div>
+          <div class="stats-grid admin-stats"><article class="stat-card"><div class="stat-top"><span>Registered users</span><span class="stat-icon violet">♙</span></div><strong id="admin-users-count">—</strong><small>Rows in Users sheet</small></article><article class="stat-card"><div class="stat-top"><span>Document events</span><span class="stat-icon blue">▤</span></div><strong id="admin-doc-count">—</strong><small>Rows in Documents sheet</small></article><article class="stat-card"><div class="stat-top"><span>Activity logs</span><span class="stat-icon green">◷</span></div><strong id="admin-activity-count">—</strong><small>Rows in ActivityLogs sheet</small></article><article class="stat-card"><div class="stat-top"><span>Location updates</span><span class="stat-icon amber">⌖</span></div><strong id="admin-location-count">—</strong><small>Consented location records</small></article></div>
+          <section class="panel admin-panel"><div class="panel-heading"><div><h3>Users</h3><p>Data registrasi yang tercatat pada Google Sheets.</p></div><span class="pill pill-blue">Google Sheets</span></div><div class="table-scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Registered</th><th>Last seen</th><th>Drive folder</th></tr></thead><tbody id="admin-users-table"><tr><td colspan="5" class="table-placeholder">Hubungkan Google Sheets untuk memuat data.</td></tr></tbody></table></div></section>
+          <section class="panel admin-panel"><div class="panel-heading"><div><h3>Recent document events</h3><p>Upload, create, process, delete, and sync events.</p></div></div><div class="table-scroll"><table><thead><tr><th>Time</th><th>User</th><th>Document</th><th>Action</th><th>Type</th></tr></thead><tbody id="admin-docs-table"><tr><td colspan="5" class="table-placeholder">Belum ada data.</td></tr></tbody></table></div></section>
+          <section class="panel admin-panel"><div class="panel-heading"><div><h3>Latest shared locations</h3><p>Hanya lokasi yang dibagikan secara aktif oleh pengguna.</p></div></div><div class="table-scroll"><table><thead><tr><th>Time</th><th>User</th><th>Latitude</th><th>Longitude</th><th>Map</th></tr></thead><tbody id="admin-locations-table"><tr><td colspan="5" class="table-placeholder">Belum ada lokasi yang dibagikan.</td></tr></tbody></table></div></section>
+          <p class="fine-print admin-footnote">Data administrator ditampilkan dari Google Sheets. Jangan membagikan spreadsheet atau Apps Script URL ke publik. Terapkan kebijakan retensi dan batasi akses administrator.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <input id="file-input" type="file" multiple hidden />
+  <div id="modal-root"></div>
+  <script>
+    // Tiny navigation fallback for browsers that block module scripts before config is ready.
+    document.addEventListener('click', function(e){
+      const go=e.target.closest('[data-go]'); if(go){ document.dispatchEvent(new CustomEvent('docuspace:navigate',{detail:go.dataset.go})); }
+    });
+  </script>
+</body>
+</html>
